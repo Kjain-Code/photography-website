@@ -182,9 +182,9 @@ export const testimonials = [
 ];
 
 export const socialLinks = {
-  instagram: "https://instagram.com",
+  instagram: "https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr",
   youtube: "https://youtube.com",
   facebook: "https://facebook.com",
   pinterest: "https://pinterest.com",
-  whatsapp: "https://wa.me/919876543210"
+  whatsapp: "https://wa.me/918287290014"
 };

@@ -173,12 +173,16 @@ const Portfolio = () => {
               exit={{ scale: 0.8, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 200, damping: 25 }}
               onClick={e => e.stopPropagation()}
-              style={{ position: 'relative', maxWidth: '900px', width: '100%' }}
+              style={{ position: 'relative', maxWidth: '900px', maxHeight: '88vh', width: '100%' }}
             >
               <img
                 src={lightbox.url}
                 alt={lightbox.title}
-                style={{ width: '100%', display: 'block' }}
+                style={{
+                  width: '100%', maxHeight: '88vh',
+                  objectFit: 'contain', display: 'block',
+                  margin: '0 auto'
+                }}
               />
               <div style={{
                 position: 'absolute', bottom: 0, left: 0, right: 0,
