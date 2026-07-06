@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiInstagram, FiYoutube } from 'react-icons/fi';
+import { FiInstagram } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 
 const navLinks = ['Home', 'About', 'Services', 'Portfolio', 'Team', 'Equipment', 'Contact'];
@@ -15,10 +15,27 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Lock background scroll while the full-screen menu is open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [menuOpen]);
+
+  // Fix: close the menu FIRST, then scroll once it's fully gone.
+  // Previously scrollIntoView fired while the menu overlay was still
+  // animating shut, which is why it looked like scrolling wasn't working.
   const scrollTo = (id) => {
-    const el = document.getElementById(id.toLowerCase());
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-    setMenuOpen(false);
+    const doScroll = () => {
+      const el = document.getElementById(id.toLowerCase());
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    if (menuOpen) {
+      setMenuOpen(false);
+      setTimeout(doScroll, 650); // matches the exit animation duration
+    } else {
+      doScroll();
+    }
   };
 
   return (
@@ -47,17 +64,17 @@ const Navbar = () => {
         >
           <div style={{
             fontFamily: "'Playfair Display', serif",
-            fontSize: '1.8rem', fontWeight: 800,
+            fontSize: '1.7rem', fontWeight: 800,
             color: '#D4AF37', letterSpacing: '2px'
           }}>
-            LENS
+            GANESH
           </div>
           <div style={{
             fontFamily: "'Inter', sans-serif",
             fontSize: '0.55rem', letterSpacing: '6px',
             color: '#888', textTransform: 'uppercase', marginTop: '-2px'
           }}>
-            STUDIOS INDIA
+            CREATION
           </div>
         </motion.div>
 
@@ -86,22 +103,10 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Right Side */}
+        {/* Right Side — hamburger only shows on mobile now (see style block below) */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <motion.a
-            href="https://wa.me/919876543210"
-            target="_blank" rel="noreferrer"
-            whileHover={{ scale: 1.1, color: '#25D366' }}
-            style={{
-              color: '#888', fontSize: '1.2rem',
-              display: 'flex', alignItems: 'center'
-            }}
-          >
-            <FaWhatsapp />
-          </motion.a>
-
-          {/* Hamburger */}
           <motion.button
+            className="mobile-menu-btn"
             onClick={() => setMenuOpen(!menuOpen)}
             whileHover={{ scale: 1.1 }}
             style={{
@@ -175,9 +180,8 @@ const Navbar = () => {
               style={{ display: 'flex', gap: '2rem', marginTop: '2rem' }}
             >
               {[
-                { icon: <FiInstagram />, href: 'https://instagram.com' },
-                { icon: <FiYoutube />, href: 'https://youtube.com' },
-                { icon: <FaWhatsapp />, href: 'https://wa.me/919876543210' }
+                { icon: <FiInstagram />, href: 'https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr' },
+                { icon: <FaWhatsapp />, href: 'https://wa.me/918287290014' }
               ].map((s, i) => (
                 <motion.a
                   key={i} href={s.href} target="_blank" rel="noreferrer"
@@ -195,6 +199,9 @@ const Navbar = () => {
       <style>{`
         @media (max-width: 768px) {
           .desktop-nav { display: none !important; }
+        }
+        @media (min-width: 769px) {
+          .mobile-menu-btn { display: none !important; }
         }
       `}</style>
     </>

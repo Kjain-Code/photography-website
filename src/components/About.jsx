@@ -36,12 +36,24 @@ const About = () => {
           initial={{ opacity: 0, x: -60 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-          style={{ position: 'relative' }}
+          style={{ position: 'relative', paddingBottom: '30px', paddingRight: '30px' }}
         >
+          {/* Decorative offset frame behind images */}
+          <div style={{
+            position: 'absolute', top: '24px', left: '-24px',
+            width: '100%', height: '100%',
+            border: '1.5px solid rgba(212,175,55,0.3)',
+            pointerEvents: 'none'
+          }} />
+
           <div style={{
             width: '100%', aspectRatio: '4/5',
+            backgroundColor: '#1A1A1A',
             backgroundImage: "url('https://images.unsplash.com/photo-1551854838-212c9a5f380a?w=800&h=1000&fit=crop')",
-            backgroundSize: 'cover', backgroundPosition: 'center'
+            backgroundSize: 'cover', backgroundPosition: 'center',
+            border: '1px solid rgba(212,175,55,0.15)',
+            boxShadow: '0 25px 60px rgba(0,0,0,0.5)',
+            position: 'relative', zIndex: 1
           }} />
 
           {/* Floating second image */}
@@ -49,13 +61,16 @@ const About = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={inView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
+            whileHover={{ scale: 1.05 }}
             style={{
-              position: 'absolute', bottom: '-30px', right: '-30px',
-              width: '50%', aspectRatio: '1',
+              position: 'absolute', bottom: '0px', right: '0px',
+              width: '55%', aspectRatio: '1',
+              backgroundColor: '#1A1A1A',
               backgroundImage: "url('https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=400&h=400&fit=crop')",
               backgroundSize: 'cover', backgroundPosition: 'center',
-              border: '4px solid #0D0D0D',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.5)'
+              border: '5px solid #0D0D0D',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.6)',
+              zIndex: 2, transition: 'transform 0.4s ease'
             }}
           />
 
@@ -65,10 +80,11 @@ const About = () => {
             animate={inView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.6, delay: 0.6, type: 'spring' }}
             style={{
-              position: 'absolute', top: '20px', left: '-20px',
+              position: 'absolute', top: '0px', left: '-44px',
               background: 'linear-gradient(135deg, #D4AF37, #B8960C)',
               padding: '20px', textAlign: 'center',
-              boxShadow: '0 10px 40px rgba(212,175,55,0.3)'
+              boxShadow: '0 15px 40px rgba(212,175,55,0.35)',
+              zIndex: 3
             }}
           >
             <div style={{
@@ -103,14 +119,14 @@ const About = () => {
             fontSize: '1rem', color: '#999', lineHeight: 1.9,
             marginBottom: '1.5rem'
           }}>
-            Born from a passion for storytelling, Lens Studios India has been redefining visual artistry since 2016. We believe every frame is a canvas and every moment deserves to be eternalized.
+            Born from a passion for storytelling, <strong style={{ color: '#CCC', fontWeight: 600 }}>Ganesh Creation</strong> has been redefining visual artistry since 2016. We believe every frame is a canvas and every moment deserves to be eternalized.
           </p>
           <p style={{
             fontFamily: "'Inter', sans-serif",
             fontSize: '1rem', color: '#999', lineHeight: 1.9,
             marginBottom: '2.5rem'
           }}>
-            From the royal palaces of Rajasthan to the misty hills of Himachal, from Mumbai's urban energy to Kerala's timeless beauty — our team travels across India to bring your vision to life with premium equipment and unmatched creativity.
+            From the royal palaces of Rajasthan to the misty hills of Himachal, from Mumbai's urban energy to Kerala's timeless beauty — our team travels across every city and town in India to bring your vision to life with premium equipment and unmatched creativity.
           </p>
 
           {/* Highlights */}
@@ -124,11 +140,12 @@ const About = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.5 + i * 0.1 }}
+                whileHover={{ borderColor: 'rgba(212,175,55,0.4)', background: 'rgba(212,175,55,0.08)' }}
                 style={{
                   display: 'flex', alignItems: 'center', gap: '12px',
                   background: 'rgba(212,175,55,0.05)',
                   border: '1px solid rgba(212,175,55,0.1)',
-                  padding: '16px'
+                  padding: '16px', transition: 'all 0.3s'
                 }}
               >
                 <span style={{ color: '#D4AF37', fontSize: '1.1rem' }}>{h.icon}</span>
@@ -140,7 +157,7 @@ const About = () => {
             ))}
           </div>
 
-          <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" className="btn-gold" style={{ textDecoration: 'none' }}>
+          <a href="https://wa.me/918287290014" target="_blank" rel="noreferrer" className="btn-gold" style={{ textDecoration: 'none' }}>
             Let's Create Together
           </a>
         </motion.div>
@@ -148,7 +165,7 @@ const About = () => {
 
       <style>{`
         @media (max-width: 768px) {
-          .about-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
+          .about-grid { grid-template-columns: 1fr !important; gap: 4rem !important; }
         }
       `}</style>
     </section>

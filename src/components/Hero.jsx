@@ -1,28 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { FiArrowDown } from 'react-icons/fi';
+import { FiArrowDown, FiMapPin } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 
 const slides = [
   {
     url: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1920&h=1080&fit=crop",
-    tag: "Wedding Films",
-    location: "Udaipur, Rajasthan"
+    tag: "Wedding Films"
   },
   {
     url: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1920&h=1080&fit=crop",
-    tag: "Fashion Photography",
-    location: "Mumbai, Maharashtra"
+    tag: "Fashion Photography"
   },
   {
     url: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&h=1080&fit=crop",
-    tag: "Destination Weddings",
-    location: "Goa"
+    tag: "Destination Weddings"
   },
   {
     url: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1920&h=1080&fit=crop",
-    tag: "Cinematic Moments",
-    location: "Kerala Backwaters"
+    tag: "Cinematic Moments"
   }
 ];
 
@@ -41,9 +37,9 @@ const Hero = () => {
 
   return (
     <section id="home" style={{
-      position: 'relative', height: '100vh',
-      overflow: 'hidden', display: 'flex',
-      alignItems: 'center', justifyContent: 'center'
+      position: 'relative', minHeight: '100vh',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      paddingTop: '110px', paddingBottom: '60px'
     }}>
       {/* Background Slides */}
       {slides.map((slide, i) => (
@@ -87,41 +83,41 @@ const Hero = () => {
           style={{
             display: 'inline-flex', alignItems: 'center', gap: '8px',
             background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.3)',
-            padding: '6px 20px', marginBottom: '2rem',
+            padding: '6px 20px', marginBottom: '1.5rem',
             fontFamily: "'Inter', sans-serif",
             fontSize: '0.75rem', letterSpacing: '3px',
             textTransform: 'uppercase', color: '#D4AF37'
           }}
         >
           <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#D4AF37', display: 'inline-block' }} />
-          {slides[current].tag} — {slides[current].location}
+          {slides[current].tag} — Pan India
         </motion.div>
 
         {/* Main Heading */}
-        <div style={{ overflow: 'hidden', marginBottom: '0.5rem' }}>
+        <div style={{ overflow: 'hidden', marginBottom: '0.3rem' }}>
           <motion.h1
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
             style={{
               fontFamily: "'Playfair Display', serif",
-              fontSize: 'clamp(3rem, 8vw, 7rem)',
-              fontWeight: 800, lineHeight: 0.95,
+              fontSize: 'clamp(2rem, 5.5vw, 4.5rem)',
+              fontWeight: 800, lineHeight: 1.05,
               color: '#FFFFFF', letterSpacing: '-1px'
             }}
           >
             We Don't Just
           </motion.h1>
         </div>
-        <div style={{ overflow: 'hidden', marginBottom: '1rem' }}>
+        <div style={{ overflow: 'hidden', marginBottom: '0.6rem' }}>
           <motion.h1
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.76, 0, 0.24, 1] }}
             style={{
               fontFamily: "'Playfair Display', serif",
-              fontSize: 'clamp(3rem, 8vw, 7rem)',
-              fontWeight: 800, lineHeight: 0.95,
+              fontSize: 'clamp(2rem, 5.5vw, 4.5rem)',
+              fontWeight: 800, lineHeight: 1.05,
               color: '#D4AF37', fontStyle: 'italic',
               letterSpacing: '-1px'
             }}
@@ -129,15 +125,15 @@ const Hero = () => {
             Click Photos
           </motion.h1>
         </div>
-        <div style={{ overflow: 'hidden', marginBottom: '2rem' }}>
+        <div style={{ overflow: 'hidden', marginBottom: '1.5rem' }}>
           <motion.h1
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.9, delay: 0.3, ease: [0.76, 0, 0.24, 1] }}
             style={{
               fontFamily: "'Playfair Display', serif",
-              fontSize: 'clamp(3rem, 8vw, 7rem)',
-              fontWeight: 800, lineHeight: 0.95,
+              fontSize: 'clamp(2rem, 5.5vw, 4.5rem)',
+              fontWeight: 800, lineHeight: 1.05,
               color: '#FFFFFF', letterSpacing: '-1px'
             }}
           >
@@ -151,9 +147,9 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.5 }}
           style={{
             fontFamily: "'Inter', sans-serif",
-            fontSize: 'clamp(0.95rem, 2vw, 1.1rem)',
-            color: 'rgba(255,255,255,0.6)', lineHeight: 1.8,
-            maxWidth: '600px', margin: '0 auto 2.5rem',
+            fontSize: 'clamp(0.9rem, 1.8vw, 1.05rem)',
+            color: 'rgba(255,255,255,0.6)', lineHeight: 1.75,
+            maxWidth: '600px', margin: '0 auto 2rem',
             letterSpacing: '0.5px'
           }}
         >
@@ -167,7 +163,7 @@ const Hero = () => {
           style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}
         >
           <a
-            href="https://wa.me/919876543210"
+            href="https://wa.me/918287290014"
             target="_blank" rel="noreferrer"
             className="btn-gold"
             style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
@@ -182,45 +178,21 @@ const Hero = () => {
           </button>
         </motion.div>
 
-        {/* Stats */}
+        {/* Pan India Badge */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
           style={{
-            display: 'flex', gap: '3rem', justifyContent: 'center',
-            marginTop: '4rem', flexWrap: 'wrap'
+            display: 'inline-flex', alignItems: 'center', gap: '6px',
+            marginTop: '1.6rem',
+            fontFamily: "'Inter', sans-serif",
+            fontSize: '0.72rem', letterSpacing: '1.5px',
+            textTransform: 'uppercase', color: '#999'
           }}
         >
-          {[
-            { num: '500+', label: 'Projects Done' },
-            { num: '50+', label: 'Cities Covered' },
-            { num: '8+', label: 'Years Experience' },
-            { num: '200+', label: 'Happy Couples' }
-          ].map((stat, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1 + i * 0.1 }}
-              style={{ textAlign: 'center' }}
-            >
-              <div style={{
-                fontFamily: "'Playfair Display', serif",
-                fontSize: '2rem', fontWeight: 700, color: '#D4AF37'
-              }}>
-                {stat.num}
-              </div>
-              <div style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: '0.7rem', letterSpacing: '2px',
-                textTransform: 'uppercase', color: '#666',
-                marginTop: '4px'
-              }}>
-                {stat.label}
-              </div>
-            </motion.div>
-          ))}
+          <FiMapPin color="#D4AF37" size={13} />
+          Available Pan India — Every City &amp; Town
         </motion.div>
       </motion.div>
 

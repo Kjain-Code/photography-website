@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Stats from './components/Stats';
 import About from './components/About';
 import Services from './components/Services';
 import Portfolio from './components/Portfolio';
@@ -85,6 +86,7 @@ function App() {
           <SocialSidebar />
           <main>
             <Hero />
+            <Stats />
             <About />
             <Services />
             <Portfolio />

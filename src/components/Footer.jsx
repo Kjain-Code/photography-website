@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiInstagram, FiYoutube, FiFacebook, FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
-import { FaWhatsapp, FaPinterest } from 'react-icons/fa';
+import { FiInstagram, FiPhone, FiMapPin, FiUser } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
 
 const Footer = () => {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
@@ -27,11 +27,11 @@ const Footer = () => {
           >
             <div style={{
               fontFamily: "'Playfair Display', serif",
-              fontSize: '2.5rem', fontWeight: 800,
+              fontSize: '2.3rem', fontWeight: 800,
               color: '#D4AF37', letterSpacing: '2px',
               marginBottom: '4px'
             }}>
-              LENS
+              GANESH
             </div>
             <div style={{
               fontFamily: "'Inter', sans-serif",
@@ -39,7 +39,7 @@ const Footer = () => {
               color: '#555', textTransform: 'uppercase',
               marginBottom: '1.5rem'
             }}>
-              STUDIOS INDIA
+              CREATION
             </div>
             <p style={{
               fontFamily: "'Inter', sans-serif",
@@ -52,11 +52,8 @@ const Footer = () => {
             {/* Socials */}
             <div style={{ display: 'flex', gap: '1rem' }}>
               {[
-                { icon: <FiInstagram />, href: 'https://instagram.com' },
-                { icon: <FiYoutube />, href: 'https://youtube.com' },
-                { icon: <FiFacebook />, href: 'https://facebook.com' },
-                { icon: <FaPinterest />, href: 'https://pinterest.com' },
-                { icon: <FaWhatsapp />, href: 'https://wa.me/919876543210' }
+                { icon: <FiInstagram />, href: 'https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr' },
+                { icon: <FaWhatsapp />, href: 'https://wa.me/918287290014' }
               ].map((s, i) => (
                 <motion.a
                   key={i} href={s.href} target="_blank" rel="noreferrer"
@@ -104,7 +101,7 @@ const Footer = () => {
             ))}
           </motion.div>
 
-          {/* Cities */}
+          {/* Coverage */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -116,9 +113,16 @@ const Footer = () => {
               textTransform: 'uppercase', color: '#D4AF37',
               marginBottom: '1.5rem'
             }}>
-              We Operate In
+              Coverage
             </h4>
-            {['Mumbai', 'Delhi', 'Bangalore', 'Jaipur', 'Goa', 'Kerala', 'Udaipur', 'Hyderabad'].map((city, i) => (
+            <p style={{
+              fontFamily: "'Inter', sans-serif",
+              fontSize: '0.85rem', color: '#666',
+              lineHeight: 1.8, marginBottom: '1.2rem', maxWidth: '220px'
+            }}>
+              We travel across India — from major metros to small towns. No location is too far.
+            </p>
+            {['North India', 'South India', 'East India', 'West India'].map((zone, i) => (
               <div key={i} style={{
                 fontFamily: "'Inter', sans-serif",
                 fontSize: '0.85rem', color: '#666',
@@ -126,7 +130,7 @@ const Footer = () => {
                 display: 'flex', alignItems: 'center', gap: '6px'
               }}>
                 <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#D4AF37', display: 'inline-block' }} />
-                {city}
+                {zone}
               </div>
             ))}
           </motion.div>
@@ -146,22 +150,22 @@ const Footer = () => {
               Contact
             </h4>
             {[
-              { icon: <FaWhatsapp />, text: '+91 98765 43210', href: 'https://wa.me/919876543210' },
-              { icon: <FiPhone />, text: '+91 98765 43210', href: 'tel:+919876543210' },
-              { icon: <FiMail />, text: 'hello@lensstudios.in', href: 'mailto:hello@lensstudios.in' },
-              { icon: <FiMapPin />, text: 'Mumbai, Maharashtra', href: '#' },
+              { icon: <FiUser />, text: 'Atul Kumar', href: null },
+              { icon: <FaWhatsapp />, text: '+91 82872 90014', href: 'https://wa.me/918287290014' },
+              { icon: <FiPhone />, text: '+91 88743 23005', href: 'tel:+918874323005' },
+              { icon: <FiMapPin />, text: 'India', href: '#' },
             ].map((c, i) => (
               <motion.a
-                key={i} href={c.href}
-                target={c.href.startsWith('http') ? '_blank' : undefined}
+                key={i} href={c.href || undefined}
+                target={c.href && c.href.startsWith('http') ? '_blank' : undefined}
                 rel="noreferrer"
-                whileHover={{ color: '#D4AF37', x: 3 }}
+                whileHover={c.href ? { color: '#D4AF37', x: 3 } : {}}
                 style={{
                   display: 'flex', alignItems: 'center', gap: '10px',
                   fontFamily: "'Inter', sans-serif",
                   fontSize: '0.82rem', color: '#666',
                   marginBottom: '14px', textDecoration: 'none',
-                  transition: 'all 0.3s'
+                  transition: 'all 0.3s', cursor: c.href ? 'none' : 'default'
                 }}
               >
                 <span style={{ color: '#D4AF37', fontSize: '0.9rem' }}>{c.icon}</span>
@@ -170,7 +174,7 @@ const Footer = () => {
             ))}
 
             <motion.a
-              href="https://wa.me/919876543210?text=Hi! I want to book a session"
+              href="https://wa.me/918287290014?text=Hi! I want to book a session"
               target="_blank" rel="noreferrer"
               whileHover={{ scale: 1.02 }}
               style={{
@@ -205,7 +209,7 @@ const Footer = () => {
             fontFamily: "'Inter', sans-serif",
             fontSize: '0.75rem', color: '#444', letterSpacing: '0.5px'
           }}>
-            © 2024 Lens Studios India. All rights reserved. Crafted with ❤️ across India.
+            © 2026 Ganesh Creation. All rights reserved. Crafted with ❤️ across India.
           </div>
           <div style={{
             fontFamily: "'Cormorant Garamond', serif",

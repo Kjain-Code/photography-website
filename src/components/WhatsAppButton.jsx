@@ -5,6 +5,7 @@ import { FiX } from 'react-icons/fi';
 
 const WhatsAppButton = () => {
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   const messages = [
     { text: "💍 Wedding Photography", msg: "Hi! I'm interested in Wedding Photography" },
@@ -48,7 +49,7 @@ const WhatsAppButton = () => {
             {messages.map((msg, i) => (
               <motion.a
                 key={i}
-                href={`https://wa.me/919876543210?text=${encodeURIComponent(msg.msg)}`}
+                href={`https://wa.me/918287290014?text=${encodeURIComponent(msg.msg)}`}
                 target="_blank" rel="noreferrer"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -80,11 +81,38 @@ const WhatsAppButton = () => {
         )}
       </AnimatePresence>
 
+      {/* Hover Tooltip */}
+      <AnimatePresence>
+        {hovered && !open && (
+          <motion.div
+            initial={{ opacity: 0, x: 10 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 10 }}
+            transition={{ duration: 0.2 }}
+            style={{
+              position: 'absolute', right: '70px', top: '50%',
+              transform: 'translateY(-50%)',
+              background: '#111', color: '#FFFFFF',
+              padding: '8px 16px', whiteSpace: 'nowrap',
+              fontFamily: "'Inter', sans-serif", fontSize: '0.8rem',
+              letterSpacing: '0.5px',
+              border: '1px solid rgba(212,175,55,0.25)',
+              borderRadius: '4px',
+              boxShadow: '0 10px 30px rgba(0,0,0,0.5)'
+            }}
+          >
+            Chat Now 💬
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Main Button */}
       <motion.button
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => setOpen(!open)}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
         animate={{ rotate: open ? 0 : 0 }}
         style={{
           width: '58px', height: '58px', borderRadius: '50%',
