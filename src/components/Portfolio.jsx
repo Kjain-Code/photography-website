@@ -1,10 +1,105 @@
-import React, { useState } from 'react';
+
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { portfolioImages } from '../data/data';
-import { FiX, FiZoomIn } from 'react-icons/fi';
+import { FiX, FiPlay } from 'react-icons/fi';
 
 const categories = ['All', 'Wedding', 'Fashion', 'Corporate', 'Events'];
+
+const PortfolioCard = ({ item, onOpen }) => {
+  const videoRef = useRef(null);
+
+  const handleEnter = () => {
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.play().catch(() => {});
+    }
+  };
+
+  const handleLeave = () => {
+    if (videoRef.current) {
+      videoRef.current.pause();
+    }
+  };
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.9 }}
+      transition={{ duration: 0.4 }}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+      onClick={() => onOpen(item)}
+      whileHover="hover"
+      style={{
+        position: 'relative', marginBottom: '12px',
+        overflow: 'hidden', cursor: 'none',
+        display: 'inline-block', width: '100%',
+        background: '#111'
+      }}
+    >
+      <video
+        ref={videoRef}
+        src={item.url}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        style={{ width: '100%', display: 'block', aspectRatio: '4/5', objectFit: 'cover' }}
+      />
+
+      {/* Static play badge, always visible */}
+      <div style={{
+        position: 'absolute', top: '14px', right: '14px',
+        width: '32px', height: '32px', borderRadius: '50%',
+        background: 'rgba(0,0,0,0.55)', border: '1px solid rgba(212,175,55,0.4)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        pointerEvents: 'none'
+      }}>
+        <FiPlay size={13} color="#D4AF37" />
+      </div>
+
+      {/* Overlay */}
+      <motion.div
+        variants={{ hover: { opacity: 1 }, initial: { opacity: 0 } }}
+        initial="initial"
+        style={{
+          position: 'absolute', inset: 0,
+          background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.15) 100%)',
+          display: 'flex', flexDirection: 'column',
+          justifyContent: 'flex-end', padding: '20px'
+        }}
+      >
+        <motion.div
+          variants={{ hover: { y: 0, opacity: 1 }, initial: { y: 20, opacity: 0 } }}
+          style={{
+            fontFamily: "'Inter', sans-serif",
+            fontSize: '0.65rem', letterSpacing: '3px',
+            textTransform: 'uppercase', color: '#D4AF37',
+            marginBottom: '4px'
+          }}
+        >
+          {item.category}
+        </motion.div>
+        <motion.div
+          variants={{ hover: { y: 0, opacity: 1 }, initial: { y: 20, opacity: 0 } }}
+          transition={{ delay: 0.05 }}
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontSize: '1.1rem', color: '#FFFFFF',
+            display: 'flex', justifyContent: 'space-between', alignItems: 'center'
+          }}
+        >
+          {item.title}
+          <FiPlay size={18} color="#D4AF37" />
+        </motion.div>
+      </motion.div>
+    </motion.div>
+  );
+};
 
 const Portfolio = () => {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
@@ -13,7 +108,7 @@ const Portfolio = () => {
 
   const filtered = active === 'All'
     ? portfolioImages
-    : portfolioImages.filter(img => img.category === active);
+    : portfolioImages.filter(item => item.category === active);
 
   return (
     <section id="portfolio" ref={ref} style={{
@@ -75,77 +170,12 @@ const Portfolio = () => {
         <LayoutGroup>
           <motion.div
             layout
-            style={{
-              columns: '3', columnGap: '12px',
-            }}
+            style={{ columns: '3', columnGap: '12px' }}
             className="portfolio-grid"
           >
             <AnimatePresence mode="popLayout">
-              {filtered.map((img, i) => (
-                <motion.div
-                  key={img.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.4, delay: i * 0.05 }}
-                  style={{
-                    position: 'relative', marginBottom: '12px',
-                    overflow: 'hidden', cursor: 'none',
-                    display: 'inline-block', width: '100%'
-                  }}
-                  onClick={() => setLightbox(img)}
-                  whileHover="hover"
-                >
-                  <motion.img
-                    src={img.url}
-                    alt={img.title}
-                    variants={{
-                      hover: { scale: 1.05 }
-                    }}
-                    transition={{ duration: 0.5 }}
-                    style={{ width: '100%', display: 'block' }}
-                  />
-
-                  {/* Overlay */}
-                  <motion.div
-                    variants={{
-                      hover: { opacity: 1 },
-                      initial: { opacity: 0 }
-                    }}
-                    initial="initial"
-                    style={{
-                      position: 'absolute', inset: 0,
-                      background: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%)',
-                      display: 'flex', flexDirection: 'column',
-                      justifyContent: 'flex-end', padding: '20px'
-                    }}
-                  >
-                    <motion.div
-                      variants={{ hover: { y: 0, opacity: 1 }, initial: { y: 20, opacity: 0 } }}
-                      style={{
-                        fontFamily: "'Inter', sans-serif",
-                        fontSize: '0.65rem', letterSpacing: '3px',
-                        textTransform: 'uppercase', color: '#D4AF37',
-                        marginBottom: '4px'
-                      }}
-                    >
-                      {img.category}
-                    </motion.div>
-                    <motion.div
-                      variants={{ hover: { y: 0, opacity: 1 }, initial: { y: 20, opacity: 0 } }}
-                      transition={{ delay: 0.05 }}
-                      style={{
-                        fontFamily: "'Playfair Display', serif",
-                        fontSize: '1.1rem', color: '#FFFFFF',
-                        display: 'flex', justifyContent: 'space-between', alignItems: 'center'
-                      }}
-                    >
-                      {img.title}
-                      <FiZoomIn size={18} color="#D4AF37" />
-                    </motion.div>
-                  </motion.div>
-                </motion.div>
+              {filtered.map((item) => (
+                <PortfolioCard key={item.id} item={item} onOpen={setLightbox} />
               ))}
             </AnimatePresence>
           </motion.div>
@@ -175,19 +205,21 @@ const Portfolio = () => {
               onClick={e => e.stopPropagation()}
               style={{ position: 'relative', maxWidth: '900px', maxHeight: '88vh', width: '100%' }}
             >
-              <img
+              <video
                 src={lightbox.url}
-                alt={lightbox.title}
+                controls
+                autoPlay
+                playsInline
                 style={{
                   width: '100%', maxHeight: '88vh',
                   objectFit: 'contain', display: 'block',
-                  margin: '0 auto'
+                  margin: '0 auto', background: '#000'
                 }}
               />
               <div style={{
-                position: 'absolute', bottom: 0, left: 0, right: 0,
+                position: 'absolute', bottom: '46px', left: 0, right: 0,
                 background: 'linear-gradient(to top, rgba(0,0,0,0.8), transparent)',
-                padding: '2rem 1.5rem 1.5rem'
+                padding: '2rem 1.5rem 1.5rem', pointerEvents: 'none'
               }}>
                 <div style={{ color: '#D4AF37', fontSize: '0.7rem', letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '4px' }}>{lightbox.category}</div>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.5rem', color: '#FFFFFF' }}>{lightbox.title}</div>

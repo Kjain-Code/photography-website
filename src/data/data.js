@@ -1,3 +1,17 @@
+import atulImg from '../assets/team/Atul Kumar Cinematographer.jpeg';
+import dipanshuImg from '../assets/team/Dipanshu Videographer.jpeg';
+import rahulImg from '../assets/team/Rahul Videographer.jpeg';
+import sachinImg from '../assets/team/Sachin candidate photographer.jpeg';
+import sujeetImg from '../assets/team/Sujeet Photographer.jpeg';
+import manishImg from '../assets/team/Manish Video Editor .jpeg';
+
+import weddingVideo1 from '../assets/portfolio/Wedding 1.MP4';
+import weddingVideo2 from '../assets/portfolio/Weeding 2.MP4';
+import weddingVideo3 from '../assets/portfolio/Weeding 3.MP4';
+import weddingVideo4 from '../assets/portfolio/Weeding 4.MP4';
+import weddingVideo5 from '../assets/portfolio/Weeding 5.MP4';
+import weddingVideo6 from '../assets/portfolio/Weeding 6.MP4';
+
 export const services = [
   {
     id: 1,
@@ -43,42 +57,61 @@ export const services = [
   }
 ];
 
+// Real team — update roles/experience below anytime, they're just plain text
 export const team = [
   {
     id: 1,
-    name: "Arjun Sharma",
-    role: "Lead Photographer",
-    location: "Mumbai",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
-    instagram: "https://instagram.com",
-    experience: "8+ Years"
+    name: "Atul Kumar",
+    role: "Founder & Lead Cinematographer",
+    location: "Pan India",
+    image: atulImg,
+    instagram: "https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr",
+    experience: "10+ Years"
   },
   {
     id: 2,
-    name: "Priya Mehta",
-    role: "Creative Director",
-    location: "Delhi",
-    image: "https://images.unsplash.com/photo-1494790108755-2616b612b47c?w=400&h=400&fit=crop",
-    instagram: "https://instagram.com",
-    experience: "6+ Years"
-  },
-  {
-    id: 3,
-    name: "Rohan Verma",
-    role: "Cinematographer",
-    location: "Bangalore",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop",
-    instagram: "https://instagram.com",
+    name: "Dipanshu",
+    role: "Videographer",
+    location: "Pan India",
+    image: dipanshuImg,
+    instagram: "https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr",
     experience: "5+ Years"
   },
   {
+    id: 3,
+    name: "Rahul",
+    role: "Videographer",
+    location: "Pan India",
+    image: rahulImg,
+    instagram: "https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr",
+    experience: "4+ Years"
+  },
+  {
     id: 4,
-    name: "Sneha Kapoor",
-    role: "Fashion Photographer",
-    location: "Jaipur",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop",
-    instagram: "https://instagram.com",
-    experience: "7+ Years"
+    name: "Sachin",
+    role: "Photographer",
+    location: "Pan India",
+    image: sachinImg,
+    instagram: "https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr",
+    experience: "3+ Years"
+  },
+  {
+    id: 5,
+    name: "Sujeet",
+    role: "Photographer",
+    location: "Pan India",
+    image: sujeetImg,
+    instagram: "https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr",
+    experience: "6+ Years"
+  },
+  {
+    id: 5,
+    name: "Manish",
+    role: "Video Editor",
+    location: "Pan India",
+    image: manishImg ,
+    instagram: "https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr",
+    experience: "6+ Years"
   }
 ];
 
@@ -97,61 +130,14 @@ export const equipment = [
   { icon: "🎒", name: "Full Backup Kit", category: "Backup" }
 ];
 
+// Real portfolio — actual wedding video projects (rename titles below anytime)
 export const portfolioImages = [
-  {
-    id: 1,
-    url: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800&h=600&fit=crop",
-    category: "Wedding",
-    title: "Royal Udaipur Wedding"
-  },
-  {
-    id: 2,
-    url: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&h=600&fit=crop",
-    category: "Wedding",
-    title: "Mumbai Beach Wedding"
-  },
-  {
-    id: 3,
-    url: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&h=600&fit=crop",
-    category: "Fashion",
-    title: "Delhi Fashion Week"
-  },
-  {
-    id: 4,
-    url: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=800&h=600&fit=crop",
-    category: "Wedding",
-    title: "Jaipur Heritage Wedding"
-  },
-  {
-    id: 5,
-    url: "https://images.unsplash.com/photo-1550005809-91ad75fb315f?w=800&h=600&fit=crop",
-    category: "Corporate",
-    title: "Tech Summit 2024"
-  },
-  {
-    id: 6,
-    url: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=800&h=600&fit=crop",
-    category: "Fashion",
-    title: "Vogue Portfolio Shoot"
-  },
-  {
-    id: 7,
-    url: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&h=600&fit=crop",
-    category: "Wedding",
-    title: "Goa Destination Wedding"
-  },
-  {
-    id: 8,
-    url: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&h=600&fit=crop",
-    category: "Events",
-    title: "Bollywood Launch Party"
-  },
-  {
-    id: 9,
-    url: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&h=600&fit=crop",
-    category: "Wedding",
-    title: "Kerala Backwater Wedding"
-  }
+  { id: 1, url: weddingVideo1, type: "video", category: "Wedding", title: "Wedding Film 01" },
+  { id: 2, url: weddingVideo2, type: "video", category: "Wedding", title: "Wedding Film 02" },
+  { id: 3, url: weddingVideo3, type: "video", category: "Wedding", title: "Wedding Film 03" },
+  { id: 4, url: weddingVideo4, type: "video", category: "Wedding", title: "Wedding Film 04" },
+  { id: 5, url: weddingVideo5, type: "video", category: "Wedding", title: "Wedding Film 05" },
+  { id: 6, url: weddingVideo6, type: "video", category: "Wedding", title: "Wedding Film 06" }
 ];
 
 export const testimonials = [

@@ -41,14 +41,28 @@ const Loader = ({ onComplete }) => {
             transition={{ duration: 0.6 }}
             style={{ textAlign: 'center', marginBottom: '3rem' }}
           >
+            <motion.img
+              src="/ganeshji.jpg"
+              alt="Ganesh Ji"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8 }}
+              style={{
+                width: '90px',
+                height: '90px',
+                objectFit: 'contain',
+                marginBottom: '1.2rem',
+                filter: 'drop-shadow(0 0 12px rgba(212,175,55,0.5))'
+              }}
+            />
             <div style={{
               fontFamily: "'Playfair Display', serif",
-              fontSize: '3rem',
+              fontSize: '1.8rem',
               fontWeight: 700,
               color: '#D4AF37',
               letterSpacing: '2px'
             }}>
-              LENS
+              GANESH
             </div>
             <div style={{
               fontFamily: "'Inter', sans-serif",
