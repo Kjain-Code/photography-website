@@ -1,24 +1,24 @@
-
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { portfolioImages } from '../data/data';
-import { FiX, FiPlay } from 'react-icons/fi';
+import { FiX, FiPlay, FiZoomIn } from 'react-icons/fi';
 
 const categories = ['All', 'Wedding', 'Fashion', 'Corporate', 'Events'];
 
 const PortfolioCard = ({ item, onOpen }) => {
   const videoRef = useRef(null);
+  const isVideo = item.type === 'video';
 
   const handleEnter = () => {
-    if (videoRef.current) {
+    if (isVideo && videoRef.current) {
       videoRef.current.currentTime = 0;
       videoRef.current.play().catch(() => {});
     }
   };
 
   const handleLeave = () => {
-    if (videoRef.current) {
+    if (isVideo && videoRef.current) {
       videoRef.current.pause();
     }
   };
@@ -41,26 +41,38 @@ const PortfolioCard = ({ item, onOpen }) => {
         background: '#111'
       }}
     >
-      <video
-        ref={videoRef}
-        src={item.url}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        style={{ width: '100%', display: 'block', aspectRatio: '4/5', objectFit: 'cover' }}
-      />
+      {isVideo ? (
+        <video
+          ref={videoRef}
+          src={item.url}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          style={{ width: '100%', display: 'block', aspectRatio: '4/5', objectFit: 'cover' }}
+        />
+      ) : (
+        <motion.img
+          src={item.url}
+          alt={item.title}
+          variants={{ hover: { scale: 1.05 } }}
+          transition={{ duration: 0.5 }}
+          style={{ width: '100%', display: 'block', aspectRatio: '4/5', objectFit: 'cover' }}
+        />
+      )}
 
-      {/* Static play badge, always visible */}
-      <div style={{
-        position: 'absolute', top: '14px', right: '14px',
-        width: '32px', height: '32px', borderRadius: '50%',
-        background: 'rgba(0,0,0,0.55)', border: '1px solid rgba(212,175,55,0.4)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        pointerEvents: 'none'
-      }}>
-        <FiPlay size={13} color="#D4AF37" />
-      </div>
+      {/* Static play badge for videos */}
+      {isVideo && (
+        <div style={{
+          position: 'absolute', top: '14px', right: '14px',
+          width: '32px', height: '32px', borderRadius: '50%',
+          background: 'rgba(0,0,0,0.55)', border: '1px solid rgba(212,175,55,0.4)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          pointerEvents: 'none'
+        }}>
+          <FiPlay size={13} color="#D4AF37" />
+        </div>
+      )}
 
       {/* Overlay */}
       <motion.div
@@ -94,7 +106,7 @@ const PortfolioCard = ({ item, onOpen }) => {
           }}
         >
           {item.title}
-          <FiPlay size={18} color="#D4AF37" />
+          {isVideo ? <FiPlay size={18} color="#D4AF37" /> : <FiZoomIn size={18} color="#D4AF37" />}
         </motion.div>
       </motion.div>
     </motion.div>
@@ -205,25 +217,39 @@ const Portfolio = () => {
               onClick={e => e.stopPropagation()}
               style={{ position: 'relative', maxWidth: '900px', maxHeight: '88vh', width: '100%' }}
             >
-              <video
-                src={lightbox.url}
-                controls
-                autoPlay
-                playsInline
-                style={{
-                  width: '100%', maxHeight: '88vh',
-                  objectFit: 'contain', display: 'block',
-                  margin: '0 auto', background: '#000'
-                }}
-              />
+              {lightbox.type === 'video' ? (
+                <video
+                  src={lightbox.url}
+                  controls
+                  autoPlay
+                  playsInline
+                  style={{
+                    width: '100%', maxHeight: '88vh',
+                    objectFit: 'contain', display: 'block',
+                    margin: '0 auto', background: '#000'
+                  }}
+                />
+              ) : (
+                <img
+                  src={lightbox.url}
+                  alt={lightbox.title}
+                  style={{
+                    width: '100%', maxHeight: '88vh',
+                    objectFit: 'contain', display: 'block',
+                    margin: '0 auto'
+                  }}
+                />
+              )}
+
               <div style={{
-                position: 'absolute', bottom: '46px', left: 0, right: 0,
+                position: 'absolute', bottom: lightbox.type === 'video' ? '46px' : 0, left: 0, right: 0,
                 background: 'linear-gradient(to top, rgba(0,0,0,0.8), transparent)',
                 padding: '2rem 1.5rem 1.5rem', pointerEvents: 'none'
               }}>
                 <div style={{ color: '#D4AF37', fontSize: '0.7rem', letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '4px' }}>{lightbox.category}</div>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.5rem', color: '#FFFFFF' }}>{lightbox.title}</div>
               </div>
+
               <motion.button
                 whileHover={{ scale: 1.1, rotate: 90 }}
                 onClick={() => setLightbox(null)}

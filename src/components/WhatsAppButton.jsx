@@ -49,7 +49,7 @@ const WhatsAppButton = () => {
             {messages.map((msg, i) => (
               <motion.a
                 key={i}
-                href={`https://wa.me/918287290014?text=${encodeURIComponent(msg.msg)}`}
+                href={`https://wa.me/918874323005?text=${encodeURIComponent(msg.msg)}`}
                 target="_blank" rel="noreferrer"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}

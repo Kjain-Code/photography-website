@@ -3,23 +3,20 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { FiArrowDown, FiMapPin } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 
+import img1 from '../assets/portfolio/images/1.jpeg';
+import img2 from '../assets/portfolio/images/2.jpeg';
+import img3 from '../assets/portfolio/images/3.jpeg';
+import img4 from '../assets/portfolio/images/4.jpeg';
+import img5 from '../assets/portfolio/images/5.jpeg';
+import img6 from '../assets/portfolio/images/6.jpeg';
+
 const slides = [
-  {
-    url: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1920&h=1080&fit=crop",
-    tag: "Wedding Films"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1920&h=1080&fit=crop",
-    tag: "Fashion Photography"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&h=1080&fit=crop",
-    tag: "Destination Weddings"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1920&h=1080&fit=crop",
-    tag: "Cinematic Moments"
-  }
+  { url: img1, tag: "Wedding Films" },
+  { url: img2, tag: "Fashion Photography" },
+  { url: img3, tag: "Destination Weddings" },
+  { url: img4, tag: "Cinematic Moments" },
+  { url: img5, tag: "Candid Frames" },
+  { url: img6, tag: "Real Stories" }
 ];
 
 const Hero = () => {

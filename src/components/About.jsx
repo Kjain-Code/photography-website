@@ -3,6 +3,9 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { FiCamera, FiMapPin, FiAward, FiHeart } from 'react-icons/fi';
 
+import aboutMain from '../assets/portfolio/images/2.jpeg';
+import aboutFloating from '../assets/portfolio/images/4.jpeg';
+
 const About = () => {
   const [ref, inView] = useInView({ threshold: 0.2, triggerOnce: true });
 
@@ -49,7 +52,7 @@ const About = () => {
           <div style={{
             width: '100%', aspectRatio: '4/5',
             backgroundColor: '#1A1A1A',
-            backgroundImage: "url('https://images.unsplash.com/photo-1551854838-212c9a5f380a?w=800&h=1000&fit=crop')",
+            backgroundImage: `url(${aboutMain})`,
             backgroundSize: 'cover', backgroundPosition: 'center',
             border: '1px solid rgba(212,175,55,0.15)',
             boxShadow: '0 25px 60px rgba(0,0,0,0.5)',
@@ -66,7 +69,7 @@ const About = () => {
               position: 'absolute', bottom: '0px', right: '0px',
               width: '55%', aspectRatio: '1',
               backgroundColor: '#1A1A1A',
-              backgroundImage: "url('https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=400&h=400&fit=crop')",
+              backgroundImage: `url(${aboutFloating})`,
               backgroundSize: 'cover', backgroundPosition: 'center',
               border: '5px solid #0D0D0D',
               boxShadow: '0 20px 60px rgba(0,0,0,0.6)',

@@ -4,6 +4,7 @@ import rahulImg from '../assets/team/Rahul Videographer.jpeg';
 import sachinImg from '../assets/team/Sachin candidate photographer.jpeg';
 import sujeetImg from '../assets/team/Sujeet Photographer.jpeg';
 import manishImg from '../assets/team/Manish Video Editor .jpeg';
+import sushilImg from '../assets/team/Sushil Videographer.jpeg';
 
 import weddingVideo1 from '../assets/portfolio/Wedding 1.MP4';
 import weddingVideo2 from '../assets/portfolio/Weeding 2.MP4';
@@ -11,6 +12,13 @@ import weddingVideo3 from '../assets/portfolio/Weeding 3.MP4';
 import weddingVideo4 from '../assets/portfolio/Weeding 4.MP4';
 import weddingVideo5 from '../assets/portfolio/Weeding 5.MP4';
 import weddingVideo6 from '../assets/portfolio/Weeding 6.MP4';
+
+import photo1 from '../assets/portfolio/images/1.jpeg';
+import photo2 from '../assets/portfolio/images/2.jpeg';
+import photo3 from '../assets/portfolio/images/3.jpeg';
+import photo4 from '../assets/portfolio/images/4.jpeg';
+import photo5 from '../assets/portfolio/images/5.jpeg';
+import photo6 from '../assets/portfolio/images/6.jpeg';
 
 export const services = [
   {
@@ -105,13 +113,22 @@ export const team = [
     experience: "6+ Years"
   },
   {
-    id: 5,
+    id: 6,
     name: "Manish",
     role: "Video Editor",
     location: "Pan India",
-    image: manishImg ,
+    image: manishImg,
     instagram: "https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr",
-    experience: "6+ Years"
+    experience: "4+ Years"
+  },
+  {
+    id: 7,
+    name: "Sushil",
+    role: "Videographer",
+    location: "Pan India",
+    image: sushilImg,
+    instagram: "https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr",
+    experience: "4+ Years"
   }
 ];
 
@@ -130,14 +147,20 @@ export const equipment = [
   { icon: "🎒", name: "Full Backup Kit", category: "Backup" }
 ];
 
-// Real portfolio — actual wedding video projects (rename titles below anytime)
+// Real portfolio — actual photos + wedding video projects (rename titles below anytime)
 export const portfolioImages = [
-  { id: 1, url: weddingVideo1, type: "video", category: "Wedding", title: "Wedding Film 01" },
-  { id: 2, url: weddingVideo2, type: "video", category: "Wedding", title: "Wedding Film 02" },
-  { id: 3, url: weddingVideo3, type: "video", category: "Wedding", title: "Wedding Film 03" },
-  { id: 4, url: weddingVideo4, type: "video", category: "Wedding", title: "Wedding Film 04" },
-  { id: 5, url: weddingVideo5, type: "video", category: "Wedding", title: "Wedding Film 05" },
-  { id: 6, url: weddingVideo6, type: "video", category: "Wedding", title: "Wedding Film 06" }
+  { id: 1, url: photo1, type: "image", category: "Wedding", title: "Real Frame 01" },
+  { id: 2, url: photo2, type: "image", category: "Wedding", title: "Real Frame 02" },
+  { id: 3, url: photo3, type: "image", category: "Wedding", title: "Real Frame 03" },
+  { id: 4, url: photo4, type: "image", category: "Wedding", title: "Real Frame 04" },
+  { id: 5, url: photo5, type: "image", category: "Wedding", title: "Real Frame 05" },
+  { id: 6, url: photo6, type: "image", category: "Wedding", title: "Real Frame 06" },
+  { id: 7, url: weddingVideo1, type: "video", category: "Wedding", title: "Wedding Film 01" },
+  { id: 8, url: weddingVideo2, type: "video", category: "Wedding", title: "Wedding Film 02" },
+  { id: 9, url: weddingVideo3, type: "video", category: "Wedding", title: "Wedding Film 03" },
+  { id: 10, url: weddingVideo4, type: "video", category: "Wedding", title: "Wedding Film 04" },
+  { id: 11, url: weddingVideo5, type: "video", category: "Wedding", title: "Wedding Film 05" },
+  { id: 12, url: weddingVideo6, type: "video", category: "Wedding", title: "Wedding Film 06" }
 ];
 
 export const testimonials = [
