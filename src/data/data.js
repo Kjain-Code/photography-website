@@ -195,5 +195,5 @@ export const socialLinks = {
   youtube: "https://youtube.com",
   facebook: "https://facebook.com",
   pinterest: "https://pinterest.com",
-  whatsapp: "https://wa.me/918287290014"
+  whatsapp: "https://wa.me/918874323005"
 };
