@@ -160,7 +160,7 @@ const Hero = () => {
           style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}
         >
           <a
-            href="https://wa.me/918287290014"
+            href="https://wa.me/918874323005"
             target="_blank" rel="noreferrer"
             className="btn-gold"
             style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}

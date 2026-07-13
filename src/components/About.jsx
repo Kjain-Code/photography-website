@@ -83,7 +83,7 @@ const About = () => {
             animate={inView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.6, delay: 0.6, type: 'spring' }}
             style={{
-              position: 'absolute', top: '0px', left: '-44px',
+              position: 'absolute', top: '0px', left: '-35px',
               background: 'linear-gradient(135deg, #D4AF37, #B8960C)',
               padding: '20px', textAlign: 'center',
               boxShadow: '0 15px 40px rgba(212,175,55,0.35)',
@@ -160,7 +160,7 @@ const About = () => {
             ))}
           </div>
 
-          <a href="https://wa.me/918287290014" target="_blank" rel="noreferrer" className="btn-gold" style={{ textDecoration: 'none' }}>
+          <a href="https://wa.me/918874323005" target="_blank" rel="noreferrer" className="btn-gold" style={{ textDecoration: 'none' }}>
             Let's Create Together
           </a>
         </motion.div>

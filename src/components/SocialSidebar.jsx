@@ -5,7 +5,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 
 const socials = [
   { icon: <FiInstagram />, href: 'https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr', label: 'Instagram' },
-  { icon: <FaWhatsapp />, href: 'https://wa.me/918287290014', label: 'WhatsApp' }
+  { icon: <FaWhatsapp />, href: 'https://wa.me/918874323005', label: 'WhatsApp' }
 ];
 
 const SocialSidebar = () => {

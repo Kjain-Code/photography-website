@@ -53,7 +53,7 @@ const Footer = () => {
             <div style={{ display: 'flex', gap: '1rem' }}>
               {[
                 { icon: <FiInstagram />, href: 'https://www.instagram.com/g.a.n.e.s.h_05?utm_source=qr' },
-                { icon: <FaWhatsapp />, href: 'https://wa.me/918287290014' }
+                { icon: <FaWhatsapp />, href: 'https://wa.me/918874323005' }
               ].map((s, i) => (
                 <motion.a
                   key={i} href={s.href} target="_blank" rel="noreferrer"

@@ -51,7 +51,7 @@ const Loader = ({ onComplete }) => {
                 width: '90px',
                 height: '90px',
                 objectFit: 'contain',
-                marginBottom: '1.2rem',
+                margin: '0 auto 1.2rem',
                 filter: 'drop-shadow(0 0 12px rgba(212,175,55,0.5))'
               }}
             />

@@ -66,6 +66,7 @@ const Services = () => {
               transition={{ delay: i * 0.1 }}
               onHoverStart={() => setHovered(i)}
               onHoverEnd={() => setHovered(null)}
+              onClick={() => window.open('/Ganesh_Creation_Pricing_Proposal.pdf', '_blank')}
               style={{
                 background: hovered === i ? 'rgba(212,175,55,0.08)' : '#111111',
                 padding: '3rem 2.5rem',
@@ -149,7 +150,7 @@ const Services = () => {
           }}>
             "Every project is unique. Let's discuss yours."
           </p>
-          <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" className="btn-gold" style={{ textDecoration: 'none' }}>
+          <a href="https://wa.me/918874323005" target="_blank" rel="noreferrer" className="btn-gold" style={{ textDecoration: 'none' }}>
             Get Custom Quote
           </a>
         </motion.div>
